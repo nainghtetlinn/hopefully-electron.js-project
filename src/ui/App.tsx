@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import reactLogo from "./assets/react.svg";
 import "./App.css";
 
 function App() {
   const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (window.electron) {
+      window.electron.subscribeStatistics((stats) => {
+        console.log(stats);
+      });
+    }
+  }, []);
 
   return (
     <>

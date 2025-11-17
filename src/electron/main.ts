@@ -1,8 +1,8 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow } from "electron";
 import path from "node:path";
-import { isDev } from "./util.js";
 import { getPreloadPath } from "./pathResolver.js";
 import { getStaticData, pollResources } from "./resourceManager.js";
+import { ipcMainHandle, isDev } from "./util.js";
 
 app.on("ready", () => {
   const mainWindow = new BrowserWindow({
@@ -19,7 +19,7 @@ app.on("ready", () => {
 
   pollResources(mainWindow);
 
-  ipcMain.handle("getStaticData", () => {
+  ipcMainHandle("getStaticData", () => {
     return getStaticData();
   });
 });

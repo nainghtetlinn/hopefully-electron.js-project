@@ -8,7 +8,7 @@ import electron from "electron";
 
 electron.contextBridge.exposeInMainWorld("electron", {
   subscribeStatistics: (callback) => {
-    ipcOn("statistics", callback);
+    return ipcOn("statistics", callback);
   },
   getStaticData: () => {
     return ipcInvoke("getStaticData");
@@ -28,5 +28,8 @@ function ipcOn<Key extends keyof EventPayloadMapping>(
   key: Key,
   callback: (payload: EventPayloadMapping[Key]) => void
 ) {
-  electron.ipcRenderer.on(key, (_event, payload) => callback(payload));
+  const cb = (_event: Electron.IpcRendererEvent, payload: any) =>
+    callback(payload);
+  electron.ipcRenderer.on(key, cb);
+  return () => electron.ipcRenderer.off(key, cb);
 }

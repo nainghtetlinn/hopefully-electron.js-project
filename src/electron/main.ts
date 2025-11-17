@@ -1,6 +1,5 @@
 import { app, BrowserWindow } from "electron";
-import path from "node:path";
-import { getPreloadPath } from "./pathResolver.js";
+import { getPreloadPath, getUIPath } from "./pathResolver.js";
 import { getStaticData, pollResources } from "./resourceManager.js";
 import { ipcMainHandle, isDev } from "./util.js";
 
@@ -14,7 +13,7 @@ app.on("ready", () => {
     mainWindow.loadURL("http://localhost:5000");
     mainWindow.webContents.openDevTools();
   } else {
-    mainWindow.loadFile(path.join(app.getAppPath(), "/dist-react/index.html"));
+    mainWindow.loadFile(getUIPath());
   }
 
   pollResources(mainWindow);

@@ -7,9 +7,11 @@ function App() {
 
   useEffect(() => {
     if (window.electron) {
-      window.electron.subscribeStatistics((stats) => {
+      const unsubscribe = window.electron.subscribeStatistics((stats) => {
         console.log(stats);
       });
+
+      return unsubscribe;
     }
   }, []);
 

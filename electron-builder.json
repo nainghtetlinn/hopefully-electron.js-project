@@ -1,0 +1,20 @@
+{
+    "appId": "com.naing.electron-test",
+    "files": [
+        "dist-electron",
+        "dist-react"
+    ],
+    "icon": "./desktopIcon.png",
+    "mac": {
+        "target": "dmg"
+    },
+    "linux": {
+        "target": "AppImage"
+    },
+    "win": {
+        "target": [
+            "portable",
+            "msi"
+        ]
+    }
+}

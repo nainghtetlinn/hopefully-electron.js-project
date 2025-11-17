@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.electron.tsbuildinfo",
+        "strict": true,
+        "target": "ESNext",
+        "module": "NodeNext",
+        "outDir": "./dist-electron",
+        "skipLibCheck": true
+    },
+    "include": [
+        "src/electron"
+    ]
+}

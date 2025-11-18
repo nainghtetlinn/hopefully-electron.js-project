@@ -4,7 +4,7 @@ import fs from "fs";
 import { BrowserWindow } from "electron";
 import { ipcWebContentsSend } from "./util.js";
 
-const POLLING_INTERVAL = 500;
+const POLLING_INTERVAL = 1000;
 
 export function pollResources(mainWindow: BrowserWindow) {
   setInterval(async () => {
